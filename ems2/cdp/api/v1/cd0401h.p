@@ -9,7 +9,7 @@
 ***********************************************************************************/
 
 /** Definicao de temp-tables usadas no programa **/
-{cdp/cta-emitente.i}
+{cdp/api/v1/cta-emitente.i}
 {method/dbotterr.i}            /** Definicao temp-table RowErrors **/
 
 {utp/ut-glob.i}

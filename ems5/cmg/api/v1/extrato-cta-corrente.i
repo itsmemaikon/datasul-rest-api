@@ -58,3 +58,4 @@ DEFINE TEMP-TABLE tt-api-conferencia        NO-UNDO                             
     FIELD aprovado_data_fim                 AS LOGICAL                                              SERIALIZE-NAME "dataFinalAprovado"
     FIELD aprovado_saldo_fim                AS LOGICAL                                              SERIALIZE-NAME "saldoAprovado".
 
+

@@ -10,7 +10,7 @@
 ***********************************************************************************/
 
 /** Definicao de temp-tables usadas no programa **/
-{cmg/extrato-cta-corrente.i}
+{cmg/api/v1/extrato-cta-corrente.i}
 {method/dbotterr.i}            /** Definicao temp-table RowErrors **/
 
 DEFINE VARIABLE h-dbo-extrat_cta_corren     AS HANDLE      NO-UNDO.
@@ -660,3 +660,4 @@ PROCEDURE pi-erros:
     END.
     RETURN "NOK". 
 END PROCEDURE.
+

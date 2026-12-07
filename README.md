@@ -31,27 +31,43 @@ Cada API segue a mesma organização utilizada pelo Datasul.
 ```text
 ems2/
 └── cdp/
-    ├── api/
-    │   └── v1/
-    │       ├── cta-emitente.p
-    │       ├── cta-emitente.docs.md
-    │       ├── cta-emitente.openapi.yaml
-    │       └── cta-emitente.postman.json
-    │
-    ├── cta-emitente.p
-    └── cta-emitente.i
+    └── api/
+        └── v1/
+            ├── cta-emitente.p
+            ├── cd0401h.p
+            ├── cta-emitente.i
+            ├── cta-emitente.docs.md
+            ├── cta-emitente.openapi.yaml
+            └── cta-emitente.postman.json
 ```
+
+## 🗂️ Lógica dos diretórios
+
+A estrutura de uma API segue o formato `<produto>/<módulo>/api/<versão>`:
+
+| Diretório | Regra de nomenclatura | Exemplo |
+|---|---|---|
+| `<produto>` | Identifica a camada ou o produto do Datasul ao qual a implementação pertence, como `ems2`, `ems5`, `hcm` ou `fnd`. | `ems2` |
+| `<módulo>` | Usa o nome do módulo ao qual o programa pertence dentro do Datasul. | `cdp` |
+| `api` | Agrupa os fontes e artefatos da API REST, conforme o padrão de APIs da TOTVS. | `api` |
+| `<versão>` | Identifica a versão da API conforme o padrão de versionamento da TOTVS, como `v1`, `v2` ou versões futuras. | `v1` |
+
+Assim, o caminho `ems2/cdp/api/v1` representa uma API da versão `v1`, pertencente ao módulo `CDP` da camada/produto `EMS2`.
 
 ## 📄 Organização dos arquivos
 
 | Arquivo | Descrição |
 |---------|-----------|
-| `api/v1/*.p` | Endpoint REST responsável pelo recebimento da requisição HTTP, serialização/desserialização do JSON e retorno da resposta. |
-| `*.p` | API Handler contendo a lógica de negócio da API. |
-| `*.i` | Definição das Temp-Tables e ProDataSets compartilhados entre o endpoint REST e o handler. |
+| `api/v1/nome-api.p` | Endpoint REST responsável pelo recebimento da requisição HTTP, serialização/desserialização do JSON e retorno da resposta. |
+| `api/v1/programa-datasul.p` | API Handler contendo a lógica de negócio da versão da API. O arquivo deve usar o nome do programa correspondente no Datasul, como `cd0401h.p`. |
+| `api/v1/nome-api.i` | Definição das Temp-Tables e ProDataSets compartilhados entre o endpoint REST e o handler. |
 | `api/v1/*.docs.md` | Documentação funcional da API. |
 | `api/v1/*.openapi.yaml` | Especificação OpenAPI. |
 | `api/v1/*.postman.json` | Collection do Postman. |
+
+Quando uma API representar diretamente uma única tabela do Datasul, o endpoint deve usar o nome dessa tabela. Nomes com `_` no banco de dados devem ser convertidos para kebab-case na URL e nos arquivos da API (por exemplo, `cta_emitente` → `cta-emitente`).
+
+Cada documentação funcional também deve informar a release do Datasul em que a API foi validada. O uso em releases diferentes exige a conferência dos campos e demais estruturas de banco consumidos pela implementação.
 
 ---
 

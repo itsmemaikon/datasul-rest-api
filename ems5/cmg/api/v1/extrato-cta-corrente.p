@@ -39,7 +39,7 @@ BLOCK-LEVEL ON ERROR UNDO, THROW.
 {utp/ut-api-notfound.i}
 
 /** Definicao de temp-tables usadas no programa **/
-{cmg/extrato-cta-corrente.i}
+{cmg/api/v1/extrato-cta-corrente.i}
     
 /** Definicao de datasets usados no programa **/       
 DEFINE DATASET ds-extrato SERIALIZE-NAME "extrato" FOR tt-api-extrato, tt-api-lin-extrato 
@@ -400,7 +400,7 @@ PROCEDURE pi-json-entrada:
     
     /** Instancia os handles que serao usados no programa **/
     IF NOT VALID-HANDLE(h-api-handler) THEN
-        RUN cmg/extrato-cta-corrente.p PERSISTENT SET h-api-handler.      
+        RUN cmg/api/v1/cmg705.p PERSISTENT SET h-api-handler.      
 
     IF ip-tipo = 1 THEN DO:                
         CREATE tt-param.    
@@ -617,3 +617,4 @@ END PROCEDURE.
       8 - Excluir uma linha de extrato
       9 - Realizar a conferencia de extrato
 *****/
+
