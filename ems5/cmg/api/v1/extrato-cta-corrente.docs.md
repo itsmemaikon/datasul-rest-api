@@ -3,6 +3,10 @@
 ![Módulo](https://img.shields.io/badge/m%C3%B3dulo-EMS5%2FCMG-blue)
 ![Status](https://img.shields.io/badge/status-Est%C3%A1vel-brightgreen)
 ![Versão](https://img.shields.io/badge/vers%C3%A3o-v1-lightgrey)
+![Release Datasul](https://img.shields.io/badge/release%20Datasul-12.1.2307.17-orange)
+
+> [!IMPORTANT]
+> **Release validada: TOTVS Datasul 12.1.2307.17.** O uso desta API em uma release anterior ou posterior requer a validação das tabelas, dos campos e das demais estruturas de banco utilizadas pela implementação.
 
 ## 📋 Descrição
 
@@ -29,9 +33,13 @@ Por meio desta API é possível:
 | Módulo Datasul | EMS5/CMG |
 | Camada | EMS5 |
 | Versão da API | v1 |
+| Release do Datasul validada | **12.1.2307.17** |
 | Autor / Mantenedor | Maikon Lopes |
 | Arquivo endpoint | `api/v1/extrato-cta-corrente.p` |
-| Arquivo handler | `extrato-cta-corrente.p` |
+| Arquivo handler | `api/v1/cmg705.p` |
+| Arquivo de estruturas | `api/v1/extrato-cta-corrente.i` |
+
+> **Compatibilidade:** esta API foi validada no TOTVS Datasul **12.1.2307.17**. Antes de utilizá-la em uma release anterior ou posterior, verifique se as tabelas, os campos e as demais estruturas de banco acessadas pela implementação existem e são compatíveis com a release de destino.
 
 ---
 
@@ -702,4 +710,5 @@ GET {{BASE_URL}}cmg/v1/extrato-cta-corrente/20481093/conferencia
 
 | Data | Versão | Descrição |
 |---|---|---|
+| 2026-12-07 | v1 | Documentadas a localização versionada do handler e a validação no TOTVS Datasul 12.1.2307.17. |
 | 2026-07-10 | v1 | Criação da documentação da API (anteriormente inexistente), seguindo `docs/PADRAO-DOCUMENTACAO.md`. |

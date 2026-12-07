@@ -27,6 +27,8 @@ Cada endpoint deve possuir os seguintes arquivos:
 api/v1/
 
 nome-api.p
+programa-datasul.p
+nome-api.i
 nome-api.docs.md
 nome-api.openapi.yaml
 nome-api.postman.json
@@ -36,16 +38,28 @@ Exemplo:
 ```text
 ems2/
 └── cdp/
-    ├── api/
-    │   └── v1/
-    │       ├── cta-emitente.p
-    │       ├── cta-emitente.docs.md
-    │       ├── cta-emitente.openapi.yaml
-    │       └── cta-emitente.postman.json
-    │
-    ├── cta-emitente.p
-    └── cta-emitente.i
+    └── api/
+        └── v1/
+            ├── cta-emitente.p
+            ├── cd0401h.p
+            ├── cta-emitente.i
+            ├── cta-emitente.docs.md
+            ├── cta-emitente.openapi.yaml
+            └── cta-emitente.postman.json
 ```
+
+## Organização dos diretórios
+
+Toda API deve seguir o caminho `<produto>/<módulo>/api/<versão>`:
+
+| Diretório | Regra de nomenclatura |
+|---|---|
+| `<produto>` | Nome da camada ou do produto do Datasul, como `ems2`, `ems5`, `hcm` ou `fnd`. |
+| `<módulo>` | Nome do módulo ao qual o programa pertence dentro do Datasul. |
+| `api` | Diretório que agrupa a implementação REST, conforme o padrão de APIs da TOTVS. |
+| `<versão>` | Versão da API conforme o padrão de versionamento da TOTVS, como `v1` ou `v2`. |
+
+Por exemplo, `ems2/cdp/api/v1` identifica a versão `v1` de uma API do módulo `CDP`, pertencente à camada/produto `EMS2`.
 
 ## Código-fonte
 
@@ -65,9 +79,19 @@ Responsabilidades:
 
 | Arquivo | Responsabilidade |
 |---------|------------------|
-| `api/v1/*.p` | Tratamento da requisição HTTP, entrada e saída JSON. |
-| `*.p` | Regras de negócio da API. |
-| `*.i` | Definição das estruturas compartilhadas, como Temp-Tables e ProDataSets. |
+| `api/v1/nome-api.p` | Tratamento da requisição HTTP, entrada e saída JSON. |
+| `api/v1/programa-datasul.p` | Regras de negócio específicas da versão da API. |
+| `api/v1/nome-api.i` | Definição das estruturas compartilhadas, como Temp-Tables e ProDataSets. |
+
+O API Handler deve permanecer na mesma pasta versionada do endpoint. Dessa forma, cada versão (`v1`, `v2`, `v3` etc.) pode evoluir suas regras de negócio sem obrigar as demais versões a usar a mesma implementação.
+
+O nome do handler deve ser o nome do programa correspondente no Datasul, e não o nome do recurso REST. Por exemplo, a manutenção de conta corrente usa o programa `CD0401H`; portanto, seu handler deve ser `api/v1/cd0401h.p`, enquanto o endpoint continua sendo `api/v1/cta-emitente.p`.
+
+## Nomenclatura do endpoint
+
+Quando a API interagir diretamente com apenas uma tabela do Datasul, o endpoint deve receber o nome dessa tabela. Exemplos: `emitente`, `cta-emitente`, `cont-emit` e `funcionario`.
+
+Use sempre o hífen (`-`) como separador. Se o nome físico da tabela contiver sublinhado (`_`), converta-o para hífen no endpoint e nos artefatos relacionados. Por exemplo, uma tabela chamada `cta_emitente` deve originar o endpoint `cta-emitente`.
 
 ---
 
@@ -77,13 +101,15 @@ Toda nova API deve seguir o **padrão oficial de documentação** definido em [`
 
 O arquivo `nome-api.docs.md` deve permanecer junto ao endpoint, em `api/v1/`, e conter no mínimo:
 
-- Descrição da API e informações gerais (módulo, versão, autor).
+- Descrição da API e informações gerais (módulo, versão da API, release do Datasul validada e autor).
 - Endpoint base e autenticação.
 - Sumário de todos os endpoints disponíveis.
 - Para cada endpoint: método HTTP, parâmetros (path/query), corpo da requisição (quando aplicável), exemplo de requisição, exemplo de resposta e possíveis erros.
 - Modelo de dados (tabela de campos do contrato JSON).
 - Envelope de erro padrão e tabela de códigos de retorno.
 - Changelog.
+
+A documentação deve identificar a release exata do Datasul em que a API foi validada. Caso a API seja implantada em uma release anterior ou posterior, confira se todas as tabelas, campos e demais estruturas de banco utilizadas pela implementação existem e são compatíveis com a release de destino.
 
 Antes de abrir o Pull Request, preencha o [checklist de documentação](./docs/templates/CHECKLIST-PR.md).
 
@@ -143,7 +169,7 @@ Ao contribuir:
 
 - Preserve a estrutura utilizada pelo Datasul.
 - Evite alterações que quebrem compatibilidade com APIs existentes.
-- Utilize nomes claros para variáveis, parâmetros e arquivos.
+- Utilize kebab-case nos artefatos nomeados pelo recurso REST e o nome do programa Datasul no arquivo do handler.
 - Mantenha comentários somente quando agregarem contexto relevante.
 
 ---

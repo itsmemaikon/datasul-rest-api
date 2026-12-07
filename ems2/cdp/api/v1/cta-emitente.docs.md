@@ -3,6 +3,10 @@
 ![Módulo](https://img.shields.io/badge/m%C3%B3dulo-EMS2%2FCDP-blue)
 ![Status](https://img.shields.io/badge/status-Est%C3%A1vel-brightgreen)
 ![Versão](https://img.shields.io/badge/vers%C3%A3o-v1-lightgrey)
+![Release Datasul](https://img.shields.io/badge/release%20Datasul-12.1.2307.17-orange)
+
+> [!IMPORTANT]
+> **Release validada: TOTVS Datasul 12.1.2307.17.** O uso desta API em uma release anterior ou posterior requer a validação das tabelas, dos campos e das demais estruturas de banco utilizadas pela implementação.
 
 ## 📋 Descrição
 
@@ -25,8 +29,12 @@ Por meio desta API é possível:
 | Módulo Datasul | EMS2/CDP |
 | Camada | EMS2 |
 | Versão da API | v1 |
+| Release do Datasul validada | **12.1.2307.17** |
 | Arquivo endpoint | `api/v1/cta-emitente.p` |
-| Arquivo handler | `cta-emitente.p` |
+| Arquivo handler | `api/v1/cd0401h.p` |
+| Arquivo de estruturas | `api/v1/cta-emitente.i` |
+
+> **Compatibilidade:** esta API foi validada no TOTVS Datasul **12.1.2307.17**. Antes de utilizá-la em uma release anterior ou posterior, verifique se as tabelas, os campos e as demais estruturas de banco acessadas pela implementação existem e são compatíveis com a release de destino.
 
 ---
 
@@ -371,4 +379,5 @@ Registro excluído com sucesso.
 
 | Data | Versão | Descrição |
 |---|---|---|
+| 2026-12-07 | v1 | Documentadas a localização versionada do handler e a validação no TOTVS Datasul 12.1.2307.17. |
 | 2026-07-10 | v1 | Documentação reestruturada conforme padrão do repositório (`docs/PADRAO-DOCUMENTACAO.md`). |

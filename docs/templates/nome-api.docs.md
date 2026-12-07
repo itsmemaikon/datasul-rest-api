@@ -32,9 +32,13 @@ Por meio desta API é possível:
 | Módulo Datasul | {{EMS2/CDP}} |
 | Camada | {{EMS2 / EMS5}} |
 | Versão da API | v1 |
+| Release do Datasul validada | {{release exata, por exemplo: 12.1.2407}} |
 | Autor / Mantenedor | {{Nome}} |
 | Arquivo endpoint | `api/v1/{{nome-api}}.p` |
-| Arquivo handler | `{{nome-api}}.p` |
+| Arquivo handler | `api/v1/{{programa-datasul}}.p` |
+| Arquivo de estruturas | `api/v1/{{nome-api}}.i` |
+
+> **Compatibilidade:** esta API foi validada na release informada acima. Para utilizá-la em uma release anterior ou posterior do Datasul, verifique se todas as tabelas, campos e demais estruturas de banco acessados pela implementação existem e são compatíveis com a release de destino.
 
 ---
 

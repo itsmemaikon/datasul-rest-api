@@ -31,7 +31,7 @@ BLOCK-LEVEL ON ERROR UNDO, THROW.
 {utp/ut-api-notfound.i}
 
 /** Definicao de temp-tables usadas no programa **/
-{cdp/cta-emitente.i}
+{cdp/api/v1/cta-emitente.i}
     
 /** Definicao de datasets usados no programa **/       
 
@@ -250,7 +250,7 @@ PROCEDURE pi-json-entrada:
     
     /** Instancia os handles que serao usados no programa **/
     IF NOT VALID-HANDLE(h-api-handler) THEN
-        RUN cdp/cta-emitente.p PERSISTENT SET h-api-handler.      
+        RUN cdp/api/v1/cd0401h.p PERSISTENT SET h-api-handler.      
 
     IF ip-tipo = 1 THEN DO:                
         CREATE tt-param.    

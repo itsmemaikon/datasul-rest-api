@@ -4,10 +4,13 @@ Copie esta lista para a descrição do seu PR e marque cada item antes de solici
 
 ## Arquivos
 
+- [ ] `api/v1/programa-datasul.p` criado/atualizado na mesma pasta da versão, usando o nome do programa correspondente no Datasul (ex.: `cd0401h.p`).
+- [ ] `api/v1/nome-api.i` criado/atualizado junto ao endpoint e ao handler.
 - [ ] `api/v1/nome-api.docs.md` criado/atualizado a partir do [template](./nome-api.docs.md).
 - [ ] `api/v1/nome-api.openapi.yaml` criado/atualizado a partir do [template](./nome-api.openapi.yaml).
 - [ ] `api/v1/nome-api.postman.json` criado/atualizado, com exemplo de resposta real salvo em cada request.
-- [ ] Nomes de arquivo em kebab-case e iguais ao nome do recurso na URL.
+- [ ] Endpoint, include e artefatos de documentação usam kebab-case e o nome do recurso na URL; o handler usa o nome do programa Datasul.
+- [ ] Se a API interage com uma única tabela, o endpoint usa o nome da tabela Datasul, com `_` convertido para `-`.
 
 ## Conteúdo
 
@@ -19,6 +22,8 @@ Copie esta lista para a descrição do seu PR e marque cada item antes de solici
 - [ ] Modelo de dados (tabela de campos) reflete o `SERIALIZE-NAME` do `.i`, não o nome de campo Progress.
 - [ ] Envelope de erro padrão presente (copiado do template, sem necessidade de reescrever).
 - [ ] Changelog com a entrada desta alteração.
+- [ ] Release do Datasul em que a API foi validada informada nas informações gerais.
+- [ ] Compatibilidade dos campos e estruturas de banco avaliada quando a release de destino difere da release validada.
 - [ ] Exemplos usam dados fictícios plausíveis — nenhum dado real de cliente/empresa.
 
 ## Consistência
