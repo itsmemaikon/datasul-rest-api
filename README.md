@@ -88,6 +88,7 @@ Cada endpoint possui sua própria documentação (`*.docs.md`) ao lado do respec
 | API | Módulo | Documentação |
 |---|---|---|
 | Conta Corrente do Emitente | EMS2/CDP | [`cta-emitente.docs.md`](./ems2/cdp/api/v1/cta-emitente.docs.md) |
+| Contatos do Emitente | EMS2/CDP | [`cont-emit.docs.md`](./ems2/cdp/api/v1/cont-emit.docs.md) |
 | Extrato de Conta Corrente | EMS5/CMG | [`extrato-cta-corrente.docs.md`](./ems5/cmg/api/v1/extrato-cta-corrente.docs.md) |
 
 ---
