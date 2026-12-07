@@ -1,0 +1,414 @@
+openapi: 3.0.3
+
+info:
+  title: Datasul REST API - Contatos do Emitente
+  description: |
+    API responsável pela consulta e manutenção dos contatos vinculados aos
+    emitentes do módulo EMS2/CDP do TOTVS Datasul.
+
+    API validada no TOTVS Datasul 12.1.2307.17. Para utilizá-la em uma release
+    anterior ou posterior, confirme a compatibilidade das estruturas de banco e
+    dos programas chamados pela implementação.
+  version: 1.0.0
+
+servers:
+  - url: "{{BASE_URL}}"
+    description: Ambiente Datasul
+
+tags:
+  - name: Contatos do Emitente
+    description: Operações relacionadas aos contatos dos emitentes
+
+security:
+  - basicAuth: []
+
+paths:
+  /cdp/v1/cont-emit:
+    get:
+      tags: [Contatos do Emitente]
+      summary: Consulta contatos do emitente
+      description: Retorna uma lista paginada de contatos cadastrados.
+      parameters:
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/PageSize"
+        - name: emitente
+          in: query
+          description: Código do emitente.
+          schema:
+            type: integer
+            example: 2769
+        - name: sequencia
+          in: query
+          description: Sequência do contato.
+          schema:
+            type: integer
+            example: 10
+        - name: nome
+          in: query
+          description: Nome do contato.
+          schema:
+            type: string
+            example: Pessoa de Contato
+        - name: cargo
+          in: query
+          description: Cargo do contato.
+          schema:
+            type: string
+            example: Recepcionista
+        - name: area
+          in: query
+          description: Área do contato.
+          schema:
+            type: string
+            example: Recepção
+        - name: cgc
+          in: query
+          description: CPF/CNPJ associado ao contato.
+          schema:
+            type: string
+            example: "00000000012"
+        - name: search
+          in: query
+          description: Pesquisa textual em emitente, nome, cargo, área e CGC.
+          schema:
+            type: string
+            example: recepcao
+        - name: quickSearch
+          in: query
+          description: Alternativa ao parâmetro `search`.
+          schema:
+            type: string
+            example: pessoa
+      responses:
+        "200":
+          description: Consulta realizada com sucesso.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContatoPaginado"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "500":
+          $ref: "#/components/responses/InternalError"
+
+    post:
+      tags: [Contatos do Emitente]
+      summary: Cadastra um contato do emitente
+      description: Cadastra um contato e atribui sua sequência automaticamente.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContatoCreate"
+            example:
+              emitente: 2769
+              nome: Pessoa de Contato
+              area: Recepção
+              cargo: Recepcionista
+              telefone: "47 3400-0000"
+              ramalTelefone: "0000"
+              telefax: "47 3400-0001"
+              ramalTelefax: "0001"
+              email: contato@example.com.br
+              cgc: "00000000012"
+              codAplicacao: 1
+              observacao: Contato cadastrado pela API
+      responses:
+        "201":
+          description: Contato criado com sucesso.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Contato"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "500":
+          $ref: "#/components/responses/InternalError"
+
+  /cdp/v1/cont-emit/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        description: RECID interno do contato.
+        schema:
+          type: integer
+          format: int64
+          example: 9840261
+
+    get:
+      tags: [Contatos do Emitente]
+      summary: Consulta um contato por identificador
+      responses:
+        "200":
+          description: Contato encontrado.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Contato"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalError"
+
+    put:
+      tags: [Contatos do Emitente]
+      summary: Atualiza um contato do emitente
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContatoUpdate"
+            example:
+              nome: Pessoa de Contato
+              area: Atendimento
+              cargo: Analista
+              telefone: "47 3400-0002"
+              ramalTelefone: "0002"
+              telefax: "47 3400-0001"
+              ramalTelefax: "0001"
+              email: contato@example.com.br
+              cgc: "00000000012"
+              codAplicacao: 1
+              observacao: Contato atualizado pela API
+      responses:
+        "200":
+          description: Contato atualizado com sucesso.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Contato"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalError"
+
+    delete:
+      tags: [Contatos do Emitente]
+      summary: Exclui um contato do emitente
+      responses:
+        "204":
+          description: Contato excluído com sucesso, sem corpo de resposta.
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalError"
+
+components:
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+
+  parameters:
+    Page:
+      name: page
+      in: query
+      description: Página atual da consulta.
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+        example: 1
+    PageSize:
+      name: pageSize
+      in: query
+      description: Quantidade de registros por página.
+      schema:
+        type: integer
+        minimum: 1
+        example: 20
+
+  responses:
+    BadRequest:
+      description: Requisição ou dados inválidos.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+    NotFound:
+      description: Contato ou emitente não encontrado.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+    Conflict:
+      description: Registro já existente.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+    InternalError:
+      description: Erro interno do servidor.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+
+  schemas:
+    Contato:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          description: RECID interno do contato.
+          example: 9840261
+        emitente:
+          type: integer
+          description: Código do emitente.
+          example: 2769
+        sequencia:
+          type: integer
+          description: Sequência gerada automaticamente para o contato.
+          example: 10
+        nome:
+          type: string
+          example: Pessoa de Contato
+        cargo:
+          type: string
+          example: Recepcionista
+        area:
+          type: string
+          example: Recepção
+        cgc:
+          type: string
+          example: "00000000012"
+        telefone:
+          type: string
+          example: "47 3400-0000"
+        ramalTelefone:
+          type: string
+          example: "0000"
+        telefax:
+          type: string
+          example: "47 3400-0001"
+        ramalTelefax:
+          type: string
+          example: "0001"
+        email:
+          type: string
+          format: email
+          example: contato@example.com.br
+        observacao:
+          type: string
+          example: Contato cadastrado pela API
+        codAplicacao:
+          type: integer
+          example: 1
+        desAplicacao:
+          type: string
+          readOnly: true
+          example: Contato
+
+    ContatoCreate:
+      type: object
+      required: [emitente, nome]
+      properties:
+        emitente:
+          type: integer
+          example: 2769
+        nome:
+          type: string
+          example: Pessoa de Contato
+        cargo:
+          type: string
+        area:
+          type: string
+        cgc:
+          type: string
+        telefone:
+          type: string
+        ramalTelefone:
+          type: string
+        telefax:
+          type: string
+        ramalTelefax:
+          type: string
+        email:
+          type: string
+          format: email
+        observacao:
+          type: string
+        codAplicacao:
+          type: integer
+
+    ContatoUpdate:
+      type: object
+      properties:
+        nome:
+          type: string
+        cargo:
+          type: string
+        area:
+          type: string
+        cgc:
+          type: string
+        telefone:
+          type: string
+        ramalTelefone:
+          type: string
+        telefax:
+          type: string
+        ramalTelefax:
+          type: string
+        email:
+          type: string
+          format: email
+        observacao:
+          type: string
+        codAplicacao:
+          type: integer
+
+    ContatoPaginado:
+      type: object
+      properties:
+        total:
+          type: integer
+          example: 1
+        hasNext:
+          type: boolean
+          example: false
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Contato"
+
+    ErrorEnvelope:
+      type: object
+      properties:
+        rowErrors:
+          type: array
+          items:
+            $ref: "#/components/schemas/RowError"
+
+    RowError:
+      type: object
+      properties:
+        errorNumber:
+          type: integer
+          example: 2
+        errorType:
+          type: string
+          example: EMS
+        errorSubType:
+          type: string
+          example: ERROR
+        errorDescription:
+          type: string
+          example: Não encontrado contato para a chave informada.
+        errorHelp:
+          type: string
+          example: Não foi encontrada ocorrência para a chave informada.

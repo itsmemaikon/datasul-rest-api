@@ -1,0 +1,267 @@
+{
+  "info": {
+    "_postman_id": "c2a103b5-d099-4785-a677-9c66fc658d30",
+    "name": "TOTVS Datasul",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54230784"
+  },
+  "item": [
+    {
+      "name": "ems2",
+      "item": [
+        {
+          "name": "cdp",
+          "item": [
+            {
+              "name": "cont-emit",
+              "item": [
+                {
+                  "name": "cont-emit",
+                  "request": {
+                    "auth": {
+                      "type": "basic",
+                      "basic": [
+                        {
+                          "key": "username",
+                          "value": "{{USERNAME}}",
+                          "type": "string"
+                        },
+                        {
+                          "key": "password",
+                          "value": "{{PASSWORD}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{BASE_URL}}cdp/v1/cont-emit",
+                      "host": [
+                        "{{BASE_URL}}cdp"
+                      ],
+                      "path": [
+                        "v1",
+                        "cont-emit"
+                      ],
+                      "query": [
+                        {
+                          "key": "page",
+                          "value": "{{PAGE}}",
+                          "disabled": true
+                        },
+                        {
+                          "key": "pageSize",
+                          "value": "{{PAGESIZE}}",
+                          "disabled": true
+                        },
+                        {
+                          "key": "emitente",
+                          "value": "13",
+                          "disabled": true
+                        },
+                        {
+                          "key": "sequencia",
+                          "value": "10",
+                          "disabled": true
+                        },
+                        {
+                          "key": "nome",
+                          "value": "JACQUES",
+                          "disabled": true
+                        },
+                        {
+                          "key": "cargo",
+                          "value": "RP",
+                          "disabled": true
+                        },
+                        {
+                          "key": "area",
+                          "value": "VENDAS",
+                          "disabled": true
+                        },
+                        {
+                          "key": "cgc",
+                          "value": "1234",
+                          "disabled": true
+                        },
+                        {
+                          "key": "search",
+                          "value": "JEREMIAS",
+                          "disabled": true
+                        }
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "cont-emit/{id}",
+                  "request": {
+                    "auth": {
+                      "type": "basic",
+                      "basic": [
+                        {
+                          "key": "username",
+                          "value": "{{USERNAME}}",
+                          "type": "string"
+                        },
+                        {
+                          "key": "password",
+                          "value": "{{PASSWORD}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{BASE_URL}}cdp/v1/cont-emit/9840261",
+                      "host": [
+                        "{{BASE_URL}}cdp"
+                      ],
+                      "path": [
+                        "v1",
+                        "cont-emit",
+                        "9840261"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "cont-emit",
+                  "request": {
+                    "auth": {
+                      "type": "basic",
+                      "basic": [
+                        {
+                          "key": "username",
+                          "value": "{{USERNAME}}",
+                          "type": "string"
+                        },
+                        {
+                          "key": "password",
+                          "value": "{{PASSWORD}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "POST",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"emitente\": 0,\r\n    \"nome\": \"Pessoa 2\",\t\r\n    \"area\": \"Recepção\",\r\n    \"cargo\": \"Recepcionista\",\r\n    \"telefone\": \"47 3400-0000\",\r\n\t\"ramalTelefone\": \"0000\",\r\n    \"telefax\": \"47 3400-0001\",\r\n\t\"ramalTelefax\": \"0001\",\r\n\t\"email\": \"pessoa1@example.com.br\",\r\n\t\"cgc\": \"00000000012\",\r\n\t\"codAplicacao\": 1,\r\n\t\"observacao\": \"Inclusão - Pessoa 1 \"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{BASE_URL}}cdp/v1/cont-emit",
+                      "host": [
+                        "{{BASE_URL}}cdp"
+                      ],
+                      "path": [
+                        "v1",
+                        "cont-emit"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "cont-emit/{id}",
+                  "request": {
+                    "auth": {
+                      "type": "basic",
+                      "basic": [
+                        {
+                          "key": "username",
+                          "value": "{{USERNAME}}",
+                          "type": "string"
+                        },
+                        {
+                          "key": "password",
+                          "value": "{{PASSWORD}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "PUT",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\r\n    \"nome\": \"Pessoa 2\",\t\r\n    \"area\": \"Recepção\",\r\n    \"cargo\": \"Porteiro\",\r\n    \"telefone\": \"47 3400-0002\",\r\n\t\"ramalTelefone\": \"0000\",\r\n    \"telefax\": \"47 3400-0001\",\r\n\t\"ramalTelefax\": \"0001\",\r\n\t\"email\": \"pessoa1@example.com.br\",\r\n\t\"cgc\": \"00000000012\",\r\n\t\"codAplicacao\": 1,\r\n\t\"observacao\": \"Inclusão - Pessoa 1 \"\r\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{BASE_URL}}cdp/v1/cont-emit/9785480",
+                      "host": [
+                        "{{BASE_URL}}cdp"
+                      ],
+                      "path": [
+                        "v1",
+                        "cont-emit",
+                        "9785480"
+                      ]
+                    }
+                  },
+                  "response": []
+                },
+                {
+                  "name": "cont-emit/{id}",
+                  "request": {
+                    "auth": {
+                      "type": "basic",
+                      "basic": [
+                        {
+                          "key": "username",
+                          "value": "{{USERNAME}}",
+                          "type": "string"
+                        },
+                        {
+                          "key": "password",
+                          "value": "{{PASSWORD}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "DELETE",
+                    "header": [],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{BASE_URL}}cdp/v1/cont-emit/9785480",
+                      "host": [
+                        "{{BASE_URL}}cdp"
+                      ],
+                      "path": [
+                        "v1",
+                        "cont-emit",
+                        "9785480"
+                      ]
+                    }
+                  },
+                  "response": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
